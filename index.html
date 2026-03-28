@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dice Drift 3D</title>
+  <meta
+    name="description"
+    content="A minimal Three.js project featuring a bouncing draggable 3D dice with a Stop Dice button."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" aria-label="3D dice demo">
+    <canvas id="scene" aria-label="3D bouncing dice scene"></canvas>
+
+    <div class="controls">
+      <button id="stopBtn" type="button">Stop Dice</button>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

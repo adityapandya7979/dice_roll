@@ -1,0 +1,117 @@
+:root {
+  --bg-top: #0b1222;
+  --bg-bottom: #0a1020;
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text-dark: #0f172a;
+  --button-top: #ffffff;
+  --button-bottom: #edf2ff;
+  --shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(99, 102, 241, 0.18), transparent 24%),
+    radial-gradient(circle at 50% 84%, rgba(56, 189, 248, 0.1), transparent 30%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+body {
+  color: white;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+#stopBtn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  min-width: 152px;
+  padding: 14px 28px;
+  background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bottom) 100%);
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, opacity 0.16s ease;
+  box-shadow: 0 8px 22px rgba(255, 255, 255, 0.08);
+}
+
+#stopBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+#stopBtn:active {
+  transform: translateY(0);
+}
+
+#stopBtn:disabled {
+  cursor: default;
+  opacity: 0.72;
+  filter: none;
+}
+
+@media (max-width: 700px) {
+  .controls {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  #stopBtn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stopBtn {
+    transition: none;
+  }
+}
